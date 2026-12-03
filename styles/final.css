@@ -82,8 +82,6 @@ main {
     grid-template-areas:
         "header header"
         "main aside";
-    min-height: 100vh;
-
 }
 
 h1 {
@@ -94,8 +92,6 @@ h1 {
     color: var(--veryLightGreen);
     padding: 1rem;
     font-weight: 400;
-    /*font-family: "Martel Sans",
-        sans-serif*/
 }
 
 .mainSection {
@@ -201,6 +197,7 @@ aside {
         width: 60%;
         margin: 10px auto;
         height: 44px;
+        min-width: 175px;
         font-size: 1.25rem;
         border: 3px outset var(--red);
         background-color: var(--red);
