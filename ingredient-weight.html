@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Alyssa Stringham">
+    <meta name="description" content="ADD THIS LATER DON'T FORGET">
+    <meta name="title" content="ADD PAGE TITLE">
+    <link rel="icon" href="images/chef-hat.svg">
+    <link rel="stylesheet" href="styles/final.css">
+    <script src="scripts/navigation-dates.js" defer></script>
+    <script src="scripts/main.mjs" type="module"></script>
+    <!--Add Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oregano:ital@0;1&display=swap" rel="stylesheet">
+    <!--<meta property="og:title" content="ADD THIS LATER">
+    <meta property="og:description" content="ADD THIS LATER">
+    <meta property="og:image" content="ADD THIS LATER">
+    <meta property="og:url" content="ADD THIS LATER">-->
+    <title>Ingredient Information</title>
+</head>
+
+<body>
+    <header><span><img src="images/chef-hat.svg" alt="chef-hat">Website Name Change</span>
+        <nav id="nav-bar" class="navigation">
+            <ul>
+                <li><a href="index.html">HOME CHANGE</a></li>
+                <li class="current"><a href="ingredient-weight.html">Ingredient Information</a></li>
+                <li><a href="">A Third Page</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Main Header</h1>
+        <section class="mainSection">
+            <div class="selectCateogryDiv">
+                <p>Select the type of ingredient you want to convert.</p>
+                <section id="ingConvertButtons" class="ingConvertButtons">
+                    <button id="flour" class="flour">Flour & Starches</button>
+                    <button id="sugar">Sugar & Syrups</button>
+                    <button id="dairy">Dairy & Fats</button>
+                    <button id="baking">Baking Ingredients</button>
+                    <button id="grain">Grains & Misc</button>
+                </section>
+                <h2 id="categoryHeader"></h2>
+                <ul id="ingredientList">
+                </ul>
+                <!--Maybe also add ingredient nutrition information here-->
+            </div>
+            <div>
+                <p><a href="https://exactcupt.github.io/">Ingredient density data by ExactCup</a></p>
+            </div>
+        </section>
+        <aside>
+            <div>
+                <form class="ingredientConvertForm">
+                    <h2>Convert Ingredient Unit</h2>
+                    <p>Fill out the information below to convert an ingredient measurement in one unit to a different
+                        unit.
+                    </p>
+                    <fieldset>
+                        <legend>Select Ingredient</legend>
+                        <label for="userIngredientCategory">Select the Ingredient
+                            Category: </label>
+                        <select name="ingredientCategories" id="selectIngredientCategory">
+                            <option value="" selected disabled>Ingredient Category</option>
+                            <option value="flour">Flour & Starches</option>
+                            <option value="sugar">Sugar & Syrup</option>
+                            <option value="dairy">Dairy & Fats</option>
+                            <option value="baking">Baking Ingredients</option>
+                            <option value="grain">Grains and Misc</option>
+                        </select>
+                        <label for="userIngredient">Select the Ingredient Name: </label>
+                        <!--Dynamically create list of ingredients-->
+                        <select name="ingredientName" id="selectIngredientName">
+                            <option value="" selected disabled>Ingredien Name</option>
+                        </select>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Select Units</legend>
+                        <!--Maybe start out by generating list of all inredients, then figure out how to filter-->
+
+                        <label for="userIngredientUnit">Select the Unit of Measurement you want to convert from:</label>
+                        <select name="ingredientUnit" id="selectIngredientUnit">
+                            <option value="">Starting Ingredient Unit</option>
+                            <optgroup label="US Units">
+                                <option value="USCups">US Cups</option>
+                                <option value="USTablespoons">US Tablespoons</option>
+                                <option value="USTeaspoons">US Teaspoons</option>
+                                <option value="USFluidOz">US Fluid Ounces</option>
+                                <option value="USPint">US Pint</option>
+                                <option value="USQuart">US Quart</option>
+                                <option value="USGallon">US Gallon</option>
+                                <option value="ounce">Ounces</option>
+                                <option value="pound">Pounds</option>
+                            </optgroup>
+                            <optgroup label="Metric Units">
+                                <option value="MetricCup">Metric Cups</option>
+                                <option value="gram">Grams</option>
+                                <option value="kilogram">Kilograms</option>
+                                <option value="milliliter">Milliliters</option>
+                                <option value="liter">Liters</option>
+                            </optgroup>
+                        </select>
+                        <label for="userConvertUnit">Select the Unit of Measurement you want to convert to: </label>
+                        <select>
+                            <option value="">Ending Ingredient Unit</option>
+                            <optgroup label="US Units">
+                                <option value="USCups">US Cups</option>
+                                <option value="USTablespoons">US Tablespoons</option>
+                                <option value="USTeaspoons">US Teaspoons</option>
+                                <option value="USFluidOz">US Fluid Ounces</option>
+                                <option value="USPint">US Pint</option>
+                                <option value="USQuart">US Quart</option>
+                                <option value="USGallon">US Gallon</option>
+                                <option value="ounce">Ounces</option>
+                                <option value="pound">Pounds</option>
+                            </optgroup>
+                            <optgroup label="Metric Units">
+                                <option value="MetricCup">Metric Cups</option>
+                                <option value="gram">Grams</option>
+                                <option value="kilogram">Kilograms</option>
+                                <option value="milliliter">Milliliters</option>
+                                <option value="liter">Liters</option>
+                            </optgroup>
+                        </select>
+
+                    </fieldset>
+                    <fieldset>
+                        <legend>Enter Amount</legend>
+                        <label for="ingredientAmount">Enter the Ingredient Amount as a
+                            decimal<p>For example, 1 1/2 cups would be 1.5</p></label>
+                        <input type="number" id="ingredientAmount" name="ingredientAmount" placeholder="0.00">
+                    </fieldset>
+                    <button type="submit">Convert Ingredient Unit</button>
+                </form>
+            </div>
+        </aside>
+    </main>
+    <footer>
+        <p>WDD330 Final Project</p>
+        <p>&copy;<span id="currentYear"></span>&nbsp;|&nbsp; Alyssa
+            Stringham &nbsp;|&nbsp; Utah</p>
+        <p>Last Modified: <span id="lastModified"></span></p>
+    </footer>
+
+</body>
+
+</html>

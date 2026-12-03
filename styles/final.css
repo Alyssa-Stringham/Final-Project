@@ -1,0 +1,230 @@
+* {
+    --red: #ae150d;
+    --green: #3d5926;
+    --orange: #fc8f00;
+    --yellow: #fdd365;
+    --cream: #fdedd6;
+    --brown: #7d340a;
+    --yellow2: #ebb442;
+    --orange2: #f29000;
+    --red2: #d02001;
+    --green2: #5d9d30;
+    --veryLightGreen: #ededd5;
+    background-color: var(--cream);
+    color: var(--brown);
+    font-family: "Oregano",
+        cursive;
+    /*normal or italic*/
+}
+
+body {
+    max-width: 1200px;
+    justify-self: center;
+    width: 95%;
+}
+
+/*Header*/
+header,
+header ul,
+header li {
+    background-color: var(--red);
+    color: var(--cream);
+    list-style: none;
+
+    span {
+        background-color: var(--green);
+        color: var(--veryLightGreen);
+        font-size: 1.5rem;
+        padding: 1.5rem;
+        display: flex;
+        justify-content: center;
+        border-bottom: 5px double var(--red);
+    }
+
+    img {
+        width: 30px;
+        height: 30px;
+        background-color: var(--green);
+        justify-content: center;
+        margin-right: 10px;
+    }
+}
+
+/*Navigation/ Wayfinding*/
+.navigation ul {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.navigation,
+.navigation a {
+    background-color: var(--red);
+    color: var(--cream);
+    text-decoration: none;
+    padding: .25rem;
+    font-size: 1rem;
+}
+
+.current a {
+    text-decoration: underline;
+}
+
+a:hover {
+    text-decoration: double underline;
+}
+
+
+/*Main*/
+main {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "header header"
+        "main aside";
+    min-height: 100vh;
+
+}
+
+h1 {
+    border-top: 5px double var(--red);
+    margin-top: 0;
+    grid-column: span 3;
+    background-color: var(--green);
+    color: var(--veryLightGreen);
+    padding: 1rem;
+    font-weight: 400;
+    /*font-family: "Martel Sans",
+        sans-serif*/
+}
+
+.mainSection {
+    grid-area: main;
+}
+
+div {
+    border: var(--yellow) 3px solid;
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+a {
+    color: var(--green);
+}
+
+aside {
+    grid-area: aside;
+    /*margin: auto; centers vertically*/
+    margin-left: 1rem;
+
+    ul {
+        font-size: 1.25rem;
+        list-style: none;
+    }
+}
+
+.ingredientItem {
+    border: none;
+    margin: 0 30px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+    border-bottom: 1px solid var(--green);
+
+
+    p {
+        font-size: 1.25rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+}
+
+.selectCateogryDiv {
+    display: flex;
+    flex-direction: column;
+
+    p {
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+.ingConvertButtons {
+    display: flex;
+    justify-content: space-around;
+    height: 44px;
+
+    button {
+        background-color: var(--red);
+        color: var(--cream);
+        border: 3px outset var(--red);
+
+        &:hover {
+            background-color: var(--green);
+            color: var(--veryLightGreen);
+            border: 3px inset var(--green);
+        }
+    }
+
+
+}
+
+.ingredientConvertForm {
+    font-size: 1.25rem;
+    display: flex;
+    flex-direction: column;
+
+    label p {
+        font-size: 1rem;
+    }
+
+    fieldset {
+        border: 1px solid var(--green);
+        display: flex;
+        flex-direction: column;
+
+        option,
+        input,
+        select {
+            color: var(--green);
+            font-size: 1.25rem;
+        }
+    }
+
+    button {
+        width: 60%;
+        margin: 10px auto;
+        height: 44px;
+        font-size: 1.25rem;
+        border: 3px outset var(--red);
+        background-color: var(--red);
+        color: var(--cream);
+
+        &:hover {
+            color: var(--veryLightGreen);
+            background-color: var(--green);
+            border: 3px inset var(--green);
+        }
+    }
+}
+
+/*Footer*/
+footer,
+footer p,
+footer span {
+    background-color: var(--red);
+    color: var(--cream);
+    display: flex;
+    justify-content: space-evenly;
+}
+
+
+
+
+/**/
