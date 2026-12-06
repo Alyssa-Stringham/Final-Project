@@ -1,5 +1,6 @@
 * {
     --red: #ae150d;
+    --fadeRed: #ff1e13;
     --green: #3d5926;
     --orange: #fc8f00;
     --yellow: #fdd365;
@@ -117,6 +118,21 @@ aside {
         font-size: 1.25rem;
         list-style: none;
     }
+
+    div {
+        border: 3px solid var(--yellow);
+        animation: fadeBorderColor 5s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes fadeBorderColor {
+    from {
+        border-color: var(--yellow2);
+    }
+
+    to {
+        border-color: var(--yellow);
+    }
 }
 
 .ingredientItem {
@@ -193,8 +209,8 @@ aside {
         }
     }
 
-    button {
-        width: 60%;
+    input[type="submit"] {
+
         margin: 10px auto;
         height: 44px;
         min-width: 175px;
@@ -202,12 +218,24 @@ aside {
         border: 3px outset var(--red);
         background-color: var(--red);
         color: var(--cream);
+        animation: fadeColor 5s ease-in-out infinite alternate;
 
         &:hover {
             color: var(--veryLightGreen);
             background-color: var(--green);
             border: 3px inset var(--green);
         }
+
+    }
+}
+
+@keyframes fadeColor {
+    from {
+        background-color: var(--red);
+    }
+
+    to {
+        background-color: var(--fadeRed);
     }
 }
 

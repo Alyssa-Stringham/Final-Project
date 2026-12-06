@@ -2,6 +2,7 @@
 const URLConvert = "https://exactcup.github.io/api/v1/";
 const BaseURL = "https://exactcup.github.io/"
 const categoryURL = "https://exactcup.github.io/api/"
+//const USDF_KEY = import.meta.env.VITE_USDA_DEMO_KEY_URL;
 
 const ingredientList = document.querySelector("#ingredientList");
 //apiFetchIngredient("flour");/*REMOVE AFTER TESTING */
@@ -17,14 +18,13 @@ export function selectIngredientCategory() {
         apiFetchIngredient(categoryName);
         const header = document.querySelector("#categoryHeader");
         header.textContent = "Flour & Starches";
-
     });
     sugarButton.addEventListener("click", function () {
         let categoryName = "sugar";
         apiFetchIngredient(categoryName);
         const header = document.querySelector("#categoryHeader");
         header.textContent = "Sugar & Syrups";
-
+        console.log(categoryName);
     });
     dariyButton.addEventListener("click", function () {
         let categoryName = "dairy";
@@ -152,8 +152,7 @@ async function apiFetchUserForm() {
             const data = await response.json();
             console.log(data);
             let ingredientInfo = data.ingredients;
-            //const userSelectedCategory = document.getElementById("#selectIngredientCategory");
-            //console.log(userSelectedCategory);
+            //populate list of ingredients
             const userIngredient = document.querySelector("#selectIngredientName");
             ingredientInfo.forEach(ingredient => {
                 const option = document.createElement("option");
@@ -161,7 +160,7 @@ async function apiFetchUserForm() {
                 option.textContent = ingredient.name;
                 //console.log(option);
                 userIngredient.appendChild(option);
-            })
+            });
 
         } else { throw Error(await response.text()); }
     } catch (error) {
@@ -170,22 +169,99 @@ async function apiFetchUserForm() {
 }
 
 apiFetchUserForm();
-function createIngredientList(filteredIngredients) {
-    //select the html element and asign to variable
-    //access api list
-    /*variableName.forEach(variable => {
-    const option = document.createElement("option");
-    option.value = variable.identifier;
-    option.textContent = variable.name;
-    htmlElementVariable.appendChild(option);
-    })*/
 
-
-    /* let userSelection = document.querySelector()
-    createIngredientList(data.ingredients.filter(ingredient => ingredient.category == userSelection));
-     */
+const testFoodNutritionList = {
+    ingredients: [
+        {
+            "name": "Cake Flour",
+            "number": "13336524"
+        }, {
+            "name": "Almond Flour",
+            "number": "27793933"
+        }
+    ]
+    /*        {
+            "name": "Cake Flour",
+            "number": "20084"
+        }, {
+            "name": "Self-Rising Flour",
+            "number": "20082"
+        }, {
+            "name": "Almond Flour",
+            "number": "100273"
+        }, {
+            "name": "Cornstarch",
+            "number": "20027"
+        }, {
+            "name": "Granulated Sugar",
+            "number": "19335"
+        } */
 }
-
+const nutritionBaseURL = "https://api.nal.usda.gov/fdc/v1/";
+function testNutritionAPISingle(nutritionList) {
+    const testList = nutritionList.ingredients;
+    testList.forEach(item => {
+        const itemName = item.name;
+        const itemNumber = item.number;
+        console.log(`${itemName}: ${itemNumber}`);
+        async function getNutritionData(number) {
+            try {
+                const response2 = await fetch(`${nutritionBaseURL}food/${number}?api_key=${USDF_KEY}`, {
+                    method: "GET"
+                });
+                if (response2.ok) {
+                    const data2 = await response2.json();
+                    console.log(data2);
+                } else {
+                    throw (Error(await response2.text()));
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        //getNutritionData(itemNumber);
+    });
+}
+testNutritionAPISingle(testFoodNutritionList);
+/*
+    ("Brown Sugar (packed)", "19334"),
+    ("Powdered Sugar", "19336"),
+    ("Honey", "19296"),
+    ("Heavy Cream", "1053"),
+    ("Sour Cream", "1056"),
+    ("Cream Cheese", "1017"),
+    ("Coconut Oil", "4047"),
+    ("Shredded Coconut", "12179"),
+    ("Raisins", "9298"),
+    ("Rolled Oats", "20038"),
+    ("White Rice (uncooked)", "20444"),
+    ("Quinoa (uncooked)", "20035"),
+    ("Table Salt", "2047"),
+    ("Molasses", "19304"),
+    ("Dried Cranberries", "9079"),
+    ("Sweetened Condensed Milk", "1095"),
+    ("Hazelnuts (Whole)", "12120"),
+    ("Cashews (Whole)", "12087"),
+    ("Pine Nuts", "12147"),
+    ("Walnuts (Chopped)", "12155"),
+    ("Steel-Cut Oats", "100282"),
+    ("Couscous (Dry)", "20028"),
+    ("Bulgur (Dry)", "20012"),
+    ("Pearl Barley (Dry)", "20005"),
+    ("Vegetable Shortening", "4615"),
+    ("Tahini", "12698"),
+    ("Almond Butter", "12195"),
+    ("Chia Seeds", "12006"),
+    ("Ground Flaxseed", "12220"),
+    ("Poppy Seeds", "2033"),
+    ("Pecan Halves", "12142"),
+    ("Whole Almonds", "12061"),
+    ("Rye Flour", "100290"),
+    ("Oat Flour", "100274"),
+    ("Coconut Flour", "100293"),
+    ("Semolina", "100270"),
+    ("Pumpkin Puree", "100385")
+] */
 
 /*If Module for User Convert Amount...Maybe: (or maybein aside???)
 
@@ -199,7 +275,6 @@ calculate the ingredient weight/ output */
 function testCreateForm() {
     let newForm = document.createElement("form");
 }
-
 
 const FoodNutritionKeyList = [
     ("All-Purpose Flour", "9636098 OR 24474067"),
@@ -284,8 +359,6 @@ const FoodNutritionKeyList = [
     ("Pine Nuts", "28912609")
 ]
 
-
-
 const FoodNutritionNDBNumberList = [
     ("All-Purpose Flour", "20481, 20081, 20581, 20381, 20082"),
     ("Bread Flour", "20129, 20083"),
@@ -307,67 +380,90 @@ const FoodNutritionNDBNumberList = [
     ("Sour Cream", "1056"),
     ("Cream Cheese", "1017"),
     ("Yogurt", ""),
-    ("Vegetable Oil", ""),
-    ("Olive Oil", ""),
-    ("Coconut Oil", ""),
-    ("Peanut Butter", ""),
+    ("Vegetable Oil", "4669, 4513, 4678"),
+    ("Olive Oil", "100258, 4063"),
+    ("Coconut Oil", "4047"),
+    ("Peanut Butter", "16098, 16167, 42291, 16399, 16097, 16150, 16397, 16156, 16155,"),
     ("Chocolate Chips", ""),
-    ("Shredded Coconut", ""),
-    ("Raisins", ""),
+    ("Shredded Coconut", "12179"),
+    ("Raisins", "9298"),
     ("Chopped Nuts", ""),
-    ("Rolled Oats", ""),
-    ("White Rice (uncooked)", ""),
-    ("Quinoa (uncooked)", ""),
-    ("Cornmeal", ""),
+    ("Rolled Oats", "20038"),
+    ("White Rice (uncooked)", "20444"),
+    ("Quinoa (uncooked)", "20035"),
+    ("Cornmeal", "35131, 35136, 35137, 20322, 20022, 20522, 20422, 20320, 20020, 20025, 36415, 20323, 20023, 35234, 20324, 20024"),
     ("Breadcrumbs (dry)", ""),
     ("Water", ""),
-    ("Table Salt", ""),
+    ("Table Salt", "2047"),
     ("Caster Sugar", ""),
     ("Coconut Sugar", ""),
-    ("Molasses", ""),
+    ("Molasses", "19304"),
     ("Golden Syrup", ""),
     ("Agave Nectar", ""),
-    ("Pitted Dates (Chopped)", ""),
-    ("Dried Cranberries", ""),
+    ("Pitted Dates (Chopped)", "9421, 9087"),
+    ("Dried Cranberries", "9079"),
     ("Sweetened Condensed Milk", "1095"),
-    ("Evaporated Milk", ""),
-    ("Buttermilk", ""),
-    ("Ricotta Cheese", "1036"),
+    ("Evaporated Milk", "1153, 1097, 1291, 1096"),
+    ("Buttermilk", "1088, 1230, 42189"),
+    ("Ricotta Cheese", "1036, 1037"),
     ("Mascarpone", ""),
-    ("Cottage Cheese", ""),
-    ("Grated Parmesan", ""),
-    ("Shredded Cheddar", ""),
-    ("Shredded Mozzarella", ""),
-    ("Pumpkin Puree", ""),
-    ("Applesauce", ""),
-    ("Mashed Banana", ""),
-    ("Rye Flour", ""),
-    ("Oat Flour", ""),
-    ("Coconut Flour", ""),
-    ("Semolina", ""),
+    ("Cottage Cheese", "1015, 1012"),
+    ("Grated Parmesan", "1032, 100272"),
+    ("Shredded Cheddar", "1009, 1270, 1265, 1168, 1169, 43398, 1260"),
+    ("Shredded Mozzarella", "1029, 42304, 43597, 1026, 1028, 1029, 1271"),
+    ("Pumpkin Puree", "100385"),
+    ("Applesauce", "9401, 9402, 9020, 9019"),
+    ("Mashed Banana", "100254, 9040"),
+    ("Rye Flour", "100290"),
+    ("Oat Flour", "100274"),
+    ("Coconut Flour", "100293"),
+    ("Semolina", "100270"),
     ("Tapicoa Flour", ""),
     ("Arrowroot Powder", ""),
-    ("Pecan Halves", ""),
-    ("Whole Almonds", ""),
-    ("Sesame Seeds", ""),
-    ("Chia Seeds", ""),
-    ("Ground Flaxseed", ""),
+    ("Pecan Halves", "12142"),
+    ("Whole Almonds", "12061"),
+    ("Sesame Seeds", "12023, 12201"),
+    ("Chia Seeds", "12006"),
+    ("Ground Flaxseed", "12220"),
     ("Poppy Seeds", "2033"),
     ("Panko Breadcrumbs", ""),
-    ("Steel-Cut Oats", ""),
-    ("Couscous (Dry)", ""),
-    ("Bulgur (Dry)", ""),
-    ("Pearl Barley (Dry)", ""),
-    ("Vegetable Shortening", ""),
-    ("Tahini", ""),
-    ("Almond Butter", ""),
+    ("Steel-Cut Oats", "100282"),
+    ("Couscous (Dry)", "20028"),
+    ("Bulgur (Dry)", "20012"),
+    ("Pearl Barley (Dry)", "20005"),
+    ("Vegetable Shortening", "4615"),
+    ("Tahini", "12698"),
+    ("Almond Butter", "12195"),
     ("White Chocolate Chips", ""),
-    ("Walnuts (Chopped)", ""),
-    ("Graham Cracker Crumbs", ""),
-    ("Hazelnuts (Whole)", ""),
-    ("Cashews (Whole)", ""),
-    ("Pine Nuts", "")
+    ("Walnuts (Chopped)", "12155"),
+    ("Graham Cracker Crumbs", "18617, 28302, 18173"),
+    ("Hazelnuts (Whole)", "12120"),
+    ("Cashews (Whole)", "12087"),
+    ("Pine Nuts", "12147")
 ]
+
+/*No Foundation FOod/ SR Legacy Food
+
+White Chocolate Chips 
+Panko Breadcrumbs
+Arrowroot Powder
+Tapioca Flour
+Pumpkin Puree 
+Mascarpone
+Agave Nectar
+Golden Syrup
+Coconut Sugar
+Caster Sugar
+Water
+Breadcrumbs
+Chopped Nuts
+Chocolate Chips
+
+
+Yogurt too many
+
+
+
 /* NDB Number
 
 Yogurt Plain Whole Milk  1116

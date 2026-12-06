@@ -55,7 +55,7 @@
         </section>
         <aside>
             <div>
-                <form class="ingredientConvertForm">
+                <form class="ingredientConvertForm" id="ingredientConvertForm" method="get" action="convertedUnit.html">
                     <h2>Convert Ingredient Unit</h2>
                     <p>Fill out the information below to convert an ingredient measurement in one unit to a different
                         unit.
@@ -74,30 +74,25 @@
                         </select>
                         <label for="userIngredient">Select the Ingredient Name: </label>
                         <!--Dynamically create list of ingredients-->
-                        <select name="ingredientName" id="selectIngredientName">
-                            <option value="" selected disabled>Ingredien Name</option>
+                        <select name="selectIngredientName" id="selectIngredientName">
+                            <option value="" selected disabled>Ingredient Name</option>
                         </select>
                     </fieldset>
                     <fieldset>
                         <legend>Select Units</legend>
-                        <!--Maybe start out by generating list of all inredients, then figure out how to filter-->
+                        <!--Maybe start out by generating list of all ingredients, then figure out how to filter-->
 
                         <label for="userIngredientUnit">Select the Unit of Measurement you want to convert from:</label>
-                        <select name="ingredientUnit" id="selectIngredientUnit">
+                        <select name="selectIngredientUnit" id="selectIngredientUnit">
                             <option value="">Starting Ingredient Unit</option>
                             <optgroup label="US Units">
-                                <option value="USCups">US Cups</option>
-                                <option value="USTablespoons">US Tablespoons</option>
-                                <option value="USTeaspoons">US Teaspoons</option>
-                                <option value="USFluidOz">US Fluid Ounces</option>
-                                <option value="USPint">US Pint</option>
-                                <option value="USQuart">US Quart</option>
-                                <option value="USGallon">US Gallon</option>
+                                <option value="us_cup">US Cups</option>
+                                <option value="us_tablespoon">US Tablespoons</option>
+                                <option value="us_teaspoon">US Teaspoons</option>
                                 <option value="ounce">Ounces</option>
                                 <option value="pound">Pounds</option>
                             </optgroup>
                             <optgroup label="Metric Units">
-                                <option value="MetricCup">Metric Cups</option>
                                 <option value="gram">Grams</option>
                                 <option value="kilogram">Kilograms</option>
                                 <option value="milliliter">Milliliters</option>
@@ -105,21 +100,16 @@
                             </optgroup>
                         </select>
                         <label for="userConvertUnit">Select the Unit of Measurement you want to convert to: </label>
-                        <select>
+                        <select name="convertIngredientUnit" id="convertIngredientUnit">
                             <option value="">Ending Ingredient Unit</option>
                             <optgroup label="US Units">
-                                <option value="USCups">US Cups</option>
-                                <option value="USTablespoons">US Tablespoons</option>
-                                <option value="USTeaspoons">US Teaspoons</option>
-                                <option value="USFluidOz">US Fluid Ounces</option>
-                                <option value="USPint">US Pint</option>
-                                <option value="USQuart">US Quart</option>
-                                <option value="USGallon">US Gallon</option>
+                                <option value="us_cup">US Cups</option>
+                                <option value="us_tablespoon">US Tablespoons</option>
+                                <option value="us_teaspoon">US Teaspoons</option>
                                 <option value="ounce">Ounces</option>
                                 <option value="pound">Pounds</option>
                             </optgroup>
                             <optgroup label="Metric Units">
-                                <option value="MetricCup">Metric Cups</option>
                                 <option value="gram">Grams</option>
                                 <option value="kilogram">Kilograms</option>
                                 <option value="milliliter">Milliliters</option>
@@ -132,11 +122,13 @@
                         <legend>Enter Amount</legend>
                         <label for="ingredientAmount">Enter the Ingredient Amount as a
                             decimal<p>For example, 1 1/2 cups would be 1.5</p></label>
-                        <input type="number" id="ingredientAmount" name="ingredientAmount" placeholder="0.00">
+                        <input type="number" step="0.01" id="ingredientAmount" name="ingredientAmount"
+                            placeholder="0.00">
                     </fieldset>
-                    <button type="submit">Convert Ingredient Unit</button>
+                    <input type="submit" value="Convert Ingredient Amount"></input>
                 </form>
             </div>
+
         </aside>
     </main>
     <footer>
