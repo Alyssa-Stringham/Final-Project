@@ -23,7 +23,7 @@ foodHeader.innerHTML = `Nutrient Information For ${foodName}`;
 
 async function listNutritionInfo() {
     try {
-        const response = await fetch(`${usdaBaseURL}${foodId}?${usdaKey}`, {
+        const response = await fetch(`${usdaBaseURL}${foodId}?${usdaKEY}`, {
             method: "GET"
         });
         if (response.ok) {
