@@ -4,7 +4,7 @@
 //const usdaFoodLink = document.getElementByID("foodInfoLink");
 import { getLocalStorage } from "./get-set-local-storage.mjs";
 
-//const usdaKEY = process.env.REACT_APP_USDA_KEY;
+const usdaKEY = import.meta.env.VITE_USDA_KEY;
 //const usda_demo_key = "api_key=DEMO_KEY";
 const usdaBaseURL = "https://api.nal.usda.gov/fdc/v1/food/";
 //const otherURL = `${usdaBaseURL}${foodId}?${usda_demo_key}`;
@@ -23,7 +23,7 @@ foodHeader.innerHTML = `Nutrient Information For ${foodName}`;
 
 async function listNutritionInfo() {
     try {
-        const response = await fetch(`${usdaBaseURL}${foodId}?${process.REACT_APP_USDA_KEY}`, {
+        const response = await fetch(`${usdaBaseURL}${foodId}?${usdaKEY}`, {
             method: "GET"
         });
         if (response.ok) {
