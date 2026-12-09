@@ -28,29 +28,32 @@
             <ul>
                 <li><a href="index.html">HOME CHANGE</a></li>
                 <li class="current"><a href="ingredient-weight.html">Ingredient Information</a></li>
-                <li><a href="third-page-maybe.html">A Third Page</a></li>
             </ul>
         </nav>
     </header>
     <main>
-        <h1>Main Header</h1>
+        <h1>Ingredient Weight in Grams</h1>
         <section class="mainSection">
             <div class="selectCateogryDiv">
                 <p>Select the type of ingredient to view weight in grams. </p>
+                <section id="ingConvertButtonAll" class="ingConvertButtonsAll">
+                    <button id="allIngredients">View All Ingredients</button>
+                </section>
                 <section id="ingConvertButtons" class="ingConvertButtons">
-                    <button id="flour" class="flour">Flour & Starches</button>
+                    <button id="flour">Flour & Starches</button>
                     <button id="sugar">Sugar & Syrups</button>
                     <button id="dairy">Dairy & Fats</button>
                     <button id="baking">Baking Ingredients</button>
                     <button id="grain">Grains & Misc</button>
                 </section>
+
                 <h2 id="categoryHeader"></h2>
                 <ul id="ingredientList">
                 </ul>
                 <!--Maybe also add ingredient nutrition information here-->
             </div>
             <div>
-                <p><a href="https://exactcupt.github.io/">Ingredient density data by ExactCup</a></p>
+                <p><a href="https://exactcupt.github.io/" target="_blank">Ingredient density data by ExactCup</a></p>
             </div>
         </section>
         <aside>
@@ -75,7 +78,7 @@
                         <label for="userIngredient">Select the Ingredient Name: </label>
                         <!--Dynamically create list of ingredients-->
                         <select name="selectIngredientName" id="selectIngredientName">
-                            <option value="" selected disabled>Ingredient Name</option>
+                            <!--<option value="" selected disabled>Ingredient Name</option>-->
                         </select>
                     </fieldset>
                     <fieldset>
@@ -122,8 +125,8 @@
                         <legend>Enter Amount</legend>
                         <label for="ingredientAmount">Enter the Ingredient Amount as a
                             decimal<p>For example, 1 1/2 cups would be 1.5</p></label>
-                        <input type="number" step="0.01" id="ingredientAmount" name="ingredientAmount"
-                            placeholder="0.00">
+                        <input type="number" step="0.001" id="ingredientAmount" name="ingredientAmount"
+                            placeholder="0.000">
                     </fieldset>
                     <input type="submit" value="Convert Ingredient Amount"></input>
                 </form>

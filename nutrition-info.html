@@ -10,6 +10,7 @@
     <link rel="icon" href="images/chef-hat.svg">
     <link rel="stylesheet" href="styles/final.css">
     <script src="scripts/navigation-dates.js" defer></script>
+    <script src="scripts/nutrition-info.mjs" type="module"></script>
     <!--Add Font-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +19,7 @@
     <meta property="og:description" content="ADD THIS LATER">
     <meta property="og:image" content="ADD THIS LATER">
     <meta property="og:url" content="ADD THIS LATER">-->
-    <title>Third Page</title>
+    <title>Nutrition Information</title>
 </head>
 
 <body>
@@ -27,11 +28,38 @@
             <ul>
                 <li><a href="index.html">HOME CHANGE</a></li>
                 <li><a href="ingredient-weight.html">Ingredient Information</a></li>
-                <li class="current"><a href="third-page-maybe.html">A Third Page</a></li>
+                <li class="current"><a href="nutrition-info.html">Nutrition Information</a></li>
             </ul>
         </nav>
     </header>
     <main>
+        <h1>Nutrition Information</h1>
+        <section>
+
+            <div class="nutritionInfo">
+                <h2 id="nutritionh2"></h2>
+                <ul id="foodInfo">
+                </ul>
+            </div>
+        </section>
+
+        <aisde class="nutritionAside">
+            <div>
+                <p>Nutrition Information and food data provided by the USDA through <a href="https://fdc.nal.usda.gov/"
+                        target="_blank">FoodData Central</a>. USDA calculates values per 100g or 100ml
+                    from
+                    values per serving.</p>
+                <p> To view the all
+                    nutrition information for this food or adjust the amount, visit the <a href=""
+                        id="foodInfoLink"></a></p>
+
+            </div>
+            <div>
+                <p>Not quite what you're looking for? <a href="https://fdc.nal.usda.gov/food-search?type=Foundation"
+                        target="_blank">Search
+                        the USDA Database.</a></p>
+            </div>
+        </aisde>
     </main>
     <footer>
         <p>WDD330 Final Project</p>

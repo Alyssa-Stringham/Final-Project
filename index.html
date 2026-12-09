@@ -25,27 +25,48 @@
     <header><span><img src="images/chef-hat.svg" alt="chef-hat">Website Name Change</span>
         <nav id="nav-bar" class="navigation">
             <ul>
-                <li class="current"><a href="index.html">HOME CHANGE</a></li>
+                <li class="current"><a href="index.html">Home</a></li>
                 <li><a href="ingredient-weight.html">Ingredient Information</a></li>
-                <li><a href="third-page-maybe.html">A Third Page</a></li>
             </ul>
         </nav>
     </header>
     <main>
-        <h1>Header</h1>
+        <h1>Home</h1>
         <section>
             <div>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente maxime, accusamus aspernatur
-                    veritatis
-                    hic reprehenderit soluta est saepe expedita odit at temporibus id animi molestiae dicta mollitia
-                    dolores
-                    iusto? Quam ducimus aspernatur voluptatum natus, id ratione mollitia vel dolor officiis,
-                    exercitationem
-                    provident fuga quaerat perferendis iure deserunt velit quia unde?</p>
+                <h2>Website Description</h2>
+                <p>This website provides information about various ingredients. On the <a
+                        href="ingredient-weight.html">Ingredient Information Page</a>, you can view 80 different
+                    ingredients
+                    and their respective weight in grams per cup. These can be filtered based on 5 categories: Flour &
+                    Starches, Sugar & Syrups, Dairy & Fats, Grains & Misc, and Baking Ingredients. You can also view
+                    nutrition information for a specific ingredient using a link provided on the ingreident information
+                    page.
+                </p>
+                <p>Also on the Ingredient Weight Page, you can fill out a form to convert one of the 80 offered
+                    ingredients from one unit to a different unit. Upon selecting the ingredient category in the form, a
+                    list
+                    containing the ingredients in that category is dynamically generated and displayed. The available
+                    units to convert between
+                    include US
+                    Cups, US
+                    Tablespoons, US Teaspoons, Ounces, Pounds, Grams, Kilograms, Milliliters, and Liters.</p>
+                <p>Once the form is submitted, the user is taken to a new page.
+                    This page utilizes URLSearchParams to retrieve the submitted information. Calculations
+                    are made using the stored data, then the results are displayed to the user. </p>
+                <p>The ingredient information page also contains a link for each ingredient which takes the user to a
+                    "Nutrition Information" page for that ingredient. This page utilizes the USDA FoodData Central API
+                    which returns a list of nutrients and nutrient data for each food using a unique food id. The Ids
+                    for each of the 80 ingredients is stored in a javascipt list. The id is then fetched and stored
+                    using localStorage. </p>
             </div>
             <div>
-                <p>Credit ExactCup with a link wherever numbers appear <a href="https://exactcup.github.io/">Ingredient
-                        density data by ExactCup</a></p>
+                <h2>JavaScript</h2>
+                <!--3+Local Storage, 5+ responsive events, array of JSON with 8+ attributes, dynamically create web application from JSON data retrieved from API, -->
+            </div>
+            <div>
+                <h2>CSS</h2>
+                <!--CSS Animation,Animation/ Transitions/ Card Flips/ Hover Events/ etc. used at least 4 places-->
             </div>
         </section>
 
@@ -55,6 +76,19 @@
                 <ul>
                     <li><a href="ingredient-weight.html">View Ingredient Information</a></li>
                     <li><a href="ingredient-weight.html">Convert Ingredient Unit</a></li>
+
+
+                </ul>
+            </div>
+            <div>
+                <h2>Resources</h2>
+                <ul>
+                    <li><a href="https://trello.com/b/jbZiTHiy/wdd330-final-project" target="_blank">Trello Board</a>
+                    </li>
+                    <li><a href="https://fdc.nal.usda.gov/" target="_blank">USDA FoodData Central Home</a></li>
+                    <li><a href="https://fdc.nal.usda.gov/api-guide" target="_blank">USDA FoodData Central API Guide</a>
+                    </li>
+                    <li><a href="" target="_blank"></a></li>
                 </ul>
             </div>
         </aside>
